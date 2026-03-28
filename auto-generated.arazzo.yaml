@@ -1,0 +1,186 @@
+arazzo: 1.0.1
+info:
+  title: Learning API Demo
+  version: v1
+sourceDescriptions:
+  - name: demo
+    type: openapi
+    url: demo.yaml
+workflows:
+  - workflowId: get-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-step
+        operationId: $sourceDescriptions.demo.GetRoot
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: post-activities-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: post-activities-step
+        operationId: $sourceDescriptions.demo.PostActivity
+        successCriteria:
+          - condition: $statusCode == 204
+  - workflowId: post-quizzes-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: post-quizzes-step
+        operationId: $sourceDescriptions.demo.PostQuiz
+        successCriteria:
+          - condition: $statusCode == 201
+  - workflowId: get-quizzes-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-quizzes-step
+        operationId: $sourceDescriptions.demo.GetQuizzes
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: post-checklists-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: post-checklists-step
+        operationId: $sourceDescriptions.demo.PostChecklist
+        successCriteria:
+          - condition: $statusCode == 201
+  - workflowId: get-checklists-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-checklists-step
+        operationId: $sourceDescriptions.demo.GetChecklists
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: post-badges-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: post-badges-step
+        operationId: $sourceDescriptions.demo.PostBadge
+        successCriteria:
+          - condition: $statusCode == 201
+  - workflowId: get-badges-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-badges-step
+        operationId: $sourceDescriptions.demo.GetBadges
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: post-assignments-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: post-assignments-step
+        operationId: $sourceDescriptions.demo.PostAssignment
+        successCriteria:
+          - condition: $statusCode == 201
+  - workflowId: get-assignments-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-assignments-step
+        operationId: $sourceDescriptions.demo.GetAssignments
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: get-scores-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-scores-step
+        operationId: $sourceDescriptions.demo.GetScores
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: get-users-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-users-step
+        operationId: $sourceDescriptions.demo.GetUserList
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: get-users-{id}-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-users-{id}-step
+        operationId: $sourceDescriptions.demo.GetUserActivity
+        successCriteria:
+          - condition: $statusCode == 200
+  - workflowId: get-reports-summaries-workflow
+    inputs:
+      $ref: '#/components/inputs/imfKey'
+    parameters:
+      - name: IMF-KEY
+        value: $inputs.imfKey
+        in: header
+    steps:
+      - stepId: get-reports-summaries-step
+        operationId: $sourceDescriptions.demo.GetSummaryReport
+        successCriteria:
+          - condition: $statusCode == 200
+components:
+  inputs:
+    imfKey:
+      type: object
+      properties:
+        imfKey:
+          type: string
+          description: Authentication token for imfKey
+          format: password

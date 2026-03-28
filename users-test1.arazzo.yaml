@@ -1,0 +1,34 @@
+arazzo: 1.0.1
+info:
+  title: Demo Arazzo and Respect
+  version: 1.0.0
+sourceDescriptions:
+  - name: demo
+    type: openapi
+    url: demo.yaml
+workflows:
+  - workflowId: listAndFetchUser
+    inputs:
+      type: object
+      properties:
+        env:
+          type: object
+          properties:
+            IMFKEY:
+              type: string
+              format: password # this scrubs the value from logs
+    parameters:
+      - in: header
+        name: IMF-KEY
+        value: $inputs.IMFKEY
+    steps:
+      - stepId: listUsers
+        operationId: demo.GetUserList
+        outputs:
+          id: $response.body#/0/id
+      - stepId: getOneUser
+        operationId: demo.GetUserActivity
+        parameters:
+          - name: id
+            in: path
+            value: $steps.listUsers.outputs.id
